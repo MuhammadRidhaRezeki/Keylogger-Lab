@@ -4,15 +4,20 @@
 [![UI](https://img.shields.io/badge/UI-Tkinter-8A2BE2)](https://docs.python.org/3/library/tkinter.html)
 [![Dependency](https://img.shields.io/badge/Dependency-stdlib%20only-2f7a5a)](#jalankan)
 [![Output](https://img.shields.io/badge/Output-CSV-217346)](#format-log)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Aplikasi Tkinter kecil yang merekam karakter yang diketik di dalam kolom teksnya sendiri dan menuliskannya ke `logs/keystrokes.csv` dengan timestamp.
+Lab keamanan kecil berbasis Tkinter: aplikasi merekam karakter yang diketik di dalam kolom teksnya sendiri dan menuliskannya ke `logs/keystrokes.csv` dengan timestamp. Dibuat untuk mempelajari cara kerja event keyboard dan pencatatan input dari sisi defensif/edukasi.
 
 > Perekaman terikat pada event `<KeyPress>` widget `Text` di jendela aplikasi ini. Tidak ada hook global, tidak ada koneksi jaringan, tidak ada dependency di luar Python stdlib.
+
+> ⚠️ **Penggunaan yang diizinkan:** proyek ini adalah lab edukasi. Jalankan hanya di perangkat milikmu sendiri, dan hanya untuk teks pengujian yang kamu ketik sendiri. Jangan gunakan untuk merekam ketikan orang lain atau di sistem yang bukan milikmu / tanpa izin eksplisit pemiliknya.
 
 ---
 
 ## Daftar isi
 
+- [Fitur](#fitur)
+- [Tech stack](#tech-stack)
 - [Jalankan](#jalankan)
 - [Alur](#alur)
 - [Format log](#format-log)
@@ -20,6 +25,26 @@ Aplikasi Tkinter kecil yang merekam karakter yang diketik di dalam kolom teksnya
 - [Perilaku tombol](#perilaku-tombol)
 - [Struktur folder](#struktur-folder)
 - [Sebelum push](#sebelum-push)
+- [Lisensi](#lisensi)
+
+---
+
+## Fitur
+
+- Rekam karakter tercetak yang diketik di kolom teks aplikasi, lengkap dengan timestamp per karakter.
+- Kontrol manual **START** / **STOP** / **CLEAR** dengan indikator status berwarna (merah `STOPPED`, hijau `RECORDING`).
+- Umpan balik langsung: setiap karakter yang terekam muncul di `Listbox` sebagai `timestamp | 'karakter'`.
+- Log CSV mode append — baris lama tidak ditimpa saat aplikasi ditutup lalu dibuka lagi.
+- Tombol kontrol dan karakter non-tercetak otomatis diabaikan oleh filter `capture_key`.
+
+## Tech stack
+
+| Bagian | Teknologi |
+|---|---|
+| Bahasa | Python 3 (stdlib saja) |
+| GUI | Tkinter / ttk (`Text`, `Listbox`, `Label`, `Button`) |
+| Output | CSV via modul `csv`, encoding UTF-8 |
+| Dependency eksternal | Tidak ada |
 
 ---
 
@@ -32,7 +57,7 @@ python main.py
 
 Membutuhkan Python 3 dengan modul `tkinter` tersedia. Tidak ada `pip install`, tidak ada virtual environment, tidak ada file konfigurasi.
 
-Jendela berukuran `650x480`, tidak dapat di-resize, dengan judul **Python Keylogger Lab**.
+Jendela berukuran `650x480`, tidak dapat di-resize, dengan judul **Python Keylogger Lab**. Klik **START**, ketik teks pengujian di kolom teks, lalu klik **STOP** untuk berhenti; hasil rekaman ada di `logs/keystrokes.csv`.
 
 ---
 
@@ -107,22 +132,30 @@ Status awal adalah `● STOPPED` dengan warna merah. Teks pengujian diketik di k
 
 ```text
 Keylogger-Lab/
+├── .gitignore
+├── LICENSE
 ├── README.md
 ├── main.py
-└── logs/
+└── logs/               # dibuat saat runtime, diabaikan git
     └── keystrokes.csv
 ```
 
-`logs/keystrokes.csv` dibuat saat runtime. Bila folder ini ikut di-commit, pastikan isinya sudah dikosongkan atau dimasukkan ke `.gitignore`.
+`logs/keystrokes.csv` dibuat saat runtime dan sudah tercakup `.gitignore` (`logs/`, `*.csv`), jadi hasil sesi uji tidak ikut ter-commit.
 
 ---
 
 ## Sebelum push
 
+`.gitignore` sudah mengabaikan `logs/`, `*.csv`, `__pycache__/`, dan `*.py[cod]`. Yang tetap perlu dicek manual:
+
 | Item | Lokasi | Tindakan |
 |---|---|---|
-| `logs/keystrokes.csv` | `logs/` | kosongkan atau abaikan; isinya berasal dari sesi uji |
-| `__pycache__`, `*.pyc` | root folder | tambahkan ke `.gitignore` |
 | Path absolut | tidak ada | modul memakai path relatif terhadap working directory |
 
 Jalankan dari folder `Keylogger-Lab` agar `logs/` dibuat di tempat yang diharapkan. Bila dijalankan dari folder lain, `LOG_DIR` mengikuti `current working directory`, bukan lokasi `main.py`.
+
+---
+
+## Lisensi
+
+[MIT](LICENSE) © 2026 Muhammad Ridha Rezeki
